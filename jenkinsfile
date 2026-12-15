@@ -10,12 +10,12 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            steps {
-                echo 'Deploying Application'
-                sh 'docker compose up -d --build'
-            }
-        }
+       stage('Deploy') {
+    steps {
+        echo 'Deploying Application'
+        sh 'docker-compose up -d --build'
+    }
+}
     }
 
     post {
