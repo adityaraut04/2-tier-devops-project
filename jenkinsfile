@@ -1,21 +1,30 @@
 pipeline {
     agent any
+
     stages {
-        stage('Clone Repo') {
-            steps {
-                git 'https://github.com/your-username/2-tier-devops-project.git'
-            }
-        }
+
         stage('Build Docker Image') {
             steps {
+                echo 'Building Docker Image'
                 sh 'docker build -t 2tier-app .'
             }
         }
+
         stage('Deploy') {
             steps {
-                sh 'docker-compose up -d'
+                echo 'Deploying Application'
+                sh 'docker compose up -d --build'
             }
         }
     }
-}
 
+    post {
+        success {
+            echo 'Application deployed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check Console Output.'
+        }
+    }
+}
